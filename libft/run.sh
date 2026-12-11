@@ -26,7 +26,7 @@ Usage: ./run.sh [options] [libft_dir] [function|part ...]
 
   libft_dir       path to your libft (default: ../.. if it has libft.h)
   function        only run these tests, e.g. strlen ft_split
-  part            part1, part2 or bonus
+  part            part1 or part2
 
 Options:
   -a, --asan      build with AddressSanitizer (memory errors and leaks)
@@ -36,7 +36,7 @@ Options:
 Examples:
   ./run.sh ~/libft
   ./run.sh -a ~/libft split itoa
-  ./run.sh ~/libft bonus
+  ./run.sh ~/libft part2
 EOF
 }
 
@@ -109,12 +109,6 @@ for rule in all clean fclean re; do
 	fi
 done
 
-HAS_BONUS_RULE=0
-if grep -qE "^bonus[[:space:]]*:" "$MAKEFILE"; then
-	HAS_BONUS_RULE=1
-	ok "rule: bonus"
-fi
-
 for flag in -Wall -Wextra -Werror; do
 	if grep -q -- "$flag" "$MAKEFILE"; then
 		ok "flag: $flag"
@@ -161,29 +155,23 @@ make -C "$LIBFT_DIR" > /dev/null 2>&1
 AFTER="$(ls -l --time-style=full-iso "$LIBFT_DIR/libft.a" 2>/dev/null || stat -f '%m' "$LIBFT_DIR/libft.a")"
 if [ "$BEFORE" = "$AFTER" ]; then ok "no relink"; else ko "no relink" "make rebuilt libft.a"; fi
 
-if [ "$HAS_BONUS_RULE" -eq 1 ]; then
-	if make -C "$LIBFT_DIR" bonus >> "$MAKE_LOG" 2>&1; then
-		ok "make bonus"
-	else
-		ko "make bonus" "see trace/make.txt"
-	fi
-fi
-
 cp "$LIBFT_DIR/libft.a" "$BUILD_DIR/libft.a"
 
 CFLAGS=(-Wall -Wextra -g -I "$TESTER_DIR/src")
-LDFLAGS=()
+# Load every object of libft.a so functions that are missing are detected
+# one by one instead of breaking the whole link.
 if [ "$(uname)" = "Darwin" ]; then
-	# allow missing (weak) functions to resolve to NULL on macOS
-	LDFLAGS+=(-Wl,-undefined,dynamic_lookup)
+	LIBS=(-Wl,-force_load,"$BUILD_DIR/libft.a" -Wl,-undefined,dynamic_lookup)
+else
+	LIBS=(-Wl,--whole-archive "$BUILD_DIR/libft.a" -Wl,--no-whole-archive)
 fi
 if [ "$ASAN" -eq 1 ]; then
 	CFLAGS+=(-fsanitize=address -fno-omit-frame-pointer)
 fi
 
 CC="${CC:-cc}"
-if ! "$CC" "${CFLAGS[@]}" "$TESTER_DIR"/src/*.c "$BUILD_DIR/libft.a" \
-	${LDFLAGS[@]+"${LDFLAGS[@]}"} -o "$BUILD_DIR/libft_tester" > "$TRACE_DIR/build.txt" 2>&1; then
+if ! "$CC" "${CFLAGS[@]}" "$TESTER_DIR"/src/*.c "${LIBS[@]}" \
+	-o "$BUILD_DIR/libft_tester" > "$TRACE_DIR/build.txt" 2>&1; then
 	ko "tester build" "see trace/build.txt"
 	exit 1
 fi

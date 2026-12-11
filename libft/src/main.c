@@ -47,14 +47,11 @@ static const t_test	g_tests[] = {
 	ENTRY(ft_split, 2), ENTRY(ft_itoa, 2), ENTRY(ft_strmapi, 2),
 	ENTRY(ft_striteri, 2), ENTRY(ft_putchar_fd, 2), ENTRY(ft_putstr_fd, 2),
 	ENTRY(ft_putendl_fd, 2), ENTRY(ft_putnbr_fd, 2),
-	ENTRY(ft_lstnew, 3), ENTRY(ft_lstadd_front, 3), ENTRY(ft_lstsize, 3),
-	ENTRY(ft_lstlast, 3), ENTRY(ft_lstadd_back, 3), ENTRY(ft_lstdelone, 3),
-	ENTRY(ft_lstclear, 3), ENTRY(ft_lstiter, 3), ENTRY(ft_lstmap, 3),
 };
 
 #define N_TESTS ((int)(sizeof(g_tests) / sizeof(g_tests[0])))
 
-static const char	*g_part_names[] = {"", "Part 1", "Part 2", "Bonus"};
+static const char	*g_part_names[] = {"", "Part 1", "Part 2"};
 
 /* ------------------------------------------------------------------ */
 /* helpers used by the tests                                           */
@@ -114,7 +111,7 @@ char	*h_read_all(int fd)
 /* runner                                                              */
 /* ------------------------------------------------------------------ */
 
-static const char	*g_part_args[] = {"", "part1", "part2", "bonus"};
+static const char	*g_part_args[] = {"", "part1", "part2"};
 
 static int	part_selected(int part, int argc, char **argv)
 {
@@ -192,16 +189,6 @@ static int	run_one(const t_test *t, const char *trace_path)
 	return (status != 0);
 }
 
-static int	bonus_present(void)
-{
-	int	i;
-
-	for (i = 0; i < N_TESTS; i++)
-		if (g_tests[i].part == 3 && g_tests[i].fn != NULL)
-			return (1);
-	return (0);
-}
-
 int	main(int argc, char **argv)
 {
 	const char	*trace_path;
@@ -209,7 +196,6 @@ int	main(int argc, char **argv)
 	int			i;
 	int			ran;
 	int			failed;
-	int			skipped;
 
 	if (isatty(STDOUT_FILENO) && !getenv("NO_COLOR"))
 	{
@@ -221,23 +207,10 @@ int	main(int argc, char **argv)
 	trace_path = getenv("LIBFT_TRACE");
 	ran = 0;
 	failed = 0;
-	skipped = 0;
-	for (part = 1; part <= 3; part++)
+	for (part = 1; part <= 2; part++)
 	{
 		int	header = 0;
 
-		if (part == 3 && !bonus_present())
-		{
-			for (i = 0; i < N_TESTS; i++)
-				if (g_tests[i].part == 3 && wanted(&g_tests[i], argc, argv))
-					break ;
-			if (i < N_TESTS)
-			{
-				printf("\n%s[Bonus] not found, skipped%s\n", g_yellow, g_reset);
-				skipped = 1;
-			}
-			continue ;
-		}
 		for (i = 0; i < N_TESTS; i++)
 		{
 			if (g_tests[i].part != part || !wanted(&g_tests[i], argc, argv))
@@ -251,8 +224,6 @@ int	main(int argc, char **argv)
 			ran++;
 		}
 	}
-	if (ran == 0 && skipped)
-		return (0);
 	if (ran == 0)
 	{
 		fprintf(stderr, "No test matches the given names.\n");

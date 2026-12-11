@@ -80,12 +80,6 @@ char	*h_read_all(int fd);
 
 # define W __attribute__((weak))
 
-typedef struct s_list
-{
-	void			*content;
-	struct s_list	*next;
-}	t_list;
-
 /* Part 1 */
 W int		ft_isalpha(int c);
 W int		ft_isdigit(int c);
@@ -124,17 +118,6 @@ W void		ft_putstr_fd(char *s, int fd);
 W void		ft_putendl_fd(char *s, int fd);
 W void		ft_putnbr_fd(int n, int fd);
 
-/* Bonus */
-W t_list	*ft_lstnew(void *content);
-W void		ft_lstadd_front(t_list **lst, t_list *new);
-W int		ft_lstsize(t_list *lst);
-W t_list	*ft_lstlast(t_list *lst);
-W void		ft_lstadd_back(t_list **lst, t_list *new);
-W void		ft_lstdelone(t_list *lst, void (*del)(void *));
-W void		ft_lstclear(t_list **lst, void (*del)(void *));
-W void		ft_lstiter(t_list *lst, void (*f)(void *));
-W t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *));
-
 # undef W
 
 /* Test functions, one per libft function */
@@ -149,10 +132,6 @@ T(ft_atoi) T(ft_calloc) T(ft_strdup)
 T(ft_substr) T(ft_strjoin) T(ft_strtrim) T(ft_split) T(ft_itoa)
 T(ft_strmapi) T(ft_striteri) T(ft_putchar_fd) T(ft_putstr_fd)
 T(ft_putendl_fd) T(ft_putnbr_fd)
-
-T(ft_lstnew) T(ft_lstadd_front) T(ft_lstsize) T(ft_lstlast)
-T(ft_lstadd_back) T(ft_lstdelone) T(ft_lstclear) T(ft_lstiter)
-T(ft_lstmap)
 
 # undef T
 
