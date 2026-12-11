@@ -182,7 +182,7 @@ ok "tester build"
 # ----------------------------------------------------------------------------
 
 export LIBFT_TRACE="$TRACE_DIR/trace.txt"
-export ASAN_OPTIONS="exitcode=42:log_path=$TRACE_DIR/asan:detect_leaks=1"
+export ASAN_OPTIONS="exitcode=42:log_path=$TRACE_DIR/asan:detect_leaks=1:handle_segv=0:handle_sigbus=0"
 export LSAN_OPTIONS="exitcode=43"
 : > "$LIBFT_TRACE"
 

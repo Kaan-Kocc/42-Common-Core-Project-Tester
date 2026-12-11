@@ -72,6 +72,8 @@ void	h_ko(const char *file, int line, const char *fmt, ...)
 	fflush(stdout);
 	if (!g_trace)
 		return ;
+	if (strrchr(file, '/'))
+		file = strrchr(file, '/') + 1;
 	fprintf(g_trace, "%s case %d (%s:%d): ", g_current, g_case, file, line);
 	va_start(ap, fmt);
 	vfprintf(g_trace, fmt, ap);
