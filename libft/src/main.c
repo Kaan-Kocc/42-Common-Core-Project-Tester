@@ -13,7 +13,6 @@
 
 #define TIMEOUT_SEC 5
 #define EXIT_ASAN 42
-#define EXIT_LEAK 43
 
 const char	*g_green = "";
 const char	*g_red = "";
@@ -139,6 +138,37 @@ static int	wanted(const t_test *t, int argc, char **argv)
 	return (part_selected(t->part, argc, argv));
 }
 
+/* ASan writes one log per process: <LIBFT_ASAN_LOG>.<pid> */
+static const char	*asan_kind(pid_t pid)
+{
+	const char	*prefix;
+	char		path[4096];
+	char		line[512];
+	FILE		*f;
+	const char	*kind;
+
+	kind = "MEMORY ERROR";
+	prefix = getenv("LIBFT_ASAN_LOG");
+	if (!prefix)
+		return (kind);
+	snprintf(path, sizeof(path), "%s.%d", prefix, (int)pid);
+	f = fopen(path, "r");
+	if (!f)
+		return (kind);
+	while (fgets(line, sizeof(line), f))
+	{
+		if (strstr(line, "ERROR: LeakSanitizer"))
+			kind = "LEAK";
+		if (strstr(line, "ERROR: AddressSanitizer"))
+		{
+			kind = "MEMORY ERROR";
+			break ;
+		}
+	}
+	fclose(f);
+	return (kind);
+}
+
 /* 0 = passed, 1 = failed */
 static int	run_one(const t_test *t, const char *trace_path)
 {
@@ -183,9 +213,7 @@ static int	run_one(const t_test *t, const char *trace_path)
 	}
 	status = WEXITSTATUS(status);
 	if (status == EXIT_ASAN)
-		printf(" %sMEMORY ERROR%s\n", g_red, g_reset);
-	else if (status == EXIT_LEAK)
-		printf(" %sLEAK%s\n", g_red, g_reset);
+		printf(" %s%s%s\n", g_red, asan_kind(pid), g_reset);
 	else
 		printf("\n");
 	return (status != 0);
