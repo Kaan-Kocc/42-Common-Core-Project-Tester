@@ -4,17 +4,22 @@ Testers for the 42 Common Core projects, written by Kaan Koç while going throug
 
 Each project has its own folder with its own script and README.
 
-| Project | Folder    | Status |
-|---------|-----------|--------|
-| libft   | `libft/`  | Ready  |
+| Project   | Folder       | Status          |
+|-----------|--------------|-----------------|
+| libft     | `libft/`     | Ready (mandatory) |
+| ft_printf | `ft_printf/` | Ready (mandatory) |
 
 ## Quick start
 
 ```sh
 git clone https://github.com/Kaan-Kocc/42-Common-Core-Project-Tester.git
-cd 42-Common-Core-Project-Tester/libft
-./run.sh /path/to/your/libft
+cd 42-Common-Core-Project-Tester
+
+./libft/run.sh /path/to/your/libft
+./ft_printf/run.sh /path/to/your/ft_printf
 ```
+
+Add `-a` to either script to also catch memory errors and leaks.
 
 ## Disclaimer
 
