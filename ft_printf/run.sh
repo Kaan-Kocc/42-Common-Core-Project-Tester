@@ -251,12 +251,21 @@ fi
 ALLOWED="malloc free write __stack_chk_fail __stack_chk_guard \
 _GLOBAL_OFFSET_TABLE_ __chkstk_darwin dyld_stub_binder"
 EXTRA=""
+MISSING_FT=""
 for sym in $(comm -23 <(printf "%s\n" "$UNDEFINED") <(printf "%s\n" "$DEFINED")); do
 	case " $ALLOWED " in
 		*" $sym "*) ;;
-		*) EXTRA="$EXTRA $sym" ;;
+		*)
+			case "$sym" in
+				ft_*) MISSING_FT="$MISSING_FT $sym" ;;
+				*)    EXTRA="$EXTRA $sym" ;;
+			esac
+			;;
 	esac
 done
+if [ -n "$MISSING_FT" ]; then
+	ko "own functions" "not inside $LIB_NAME:$MISSING_FT (is libft merged in?)"
+fi
 if [ -z "$EXTRA" ]; then
 	ok "external functions" "(malloc, free, write)"
 else
