@@ -16,7 +16,7 @@ TRACE_DIR="$TESTER_DIR/trace"
 TMP_DIR="$BUILD_DIR/tmp"
 
 DEFAULT_SIZES="1 2 3 5 10 42 1000 9999 10000000"
-MANDATORY_GROUPS="basic empty no_newline boundary long"
+MANDATORY_GROUPS="basic empty no_newline boundary long stdin pipe errors reuse"
 BONUS_GROUPS="multi"
 MANDATORY_SRC=(get_next_line.c get_next_line_utils.c)
 MANDATORY_HEADER="get_next_line.h"

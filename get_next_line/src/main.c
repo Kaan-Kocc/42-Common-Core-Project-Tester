@@ -38,6 +38,10 @@ static const t_group	g_groups[] = {
 	{"no_newline", test_no_newline},
 	{"boundary", test_boundary},
 	{"long", test_long},
+	{"stdin", test_stdin},
+	{"pipe", test_pipe},
+	{"errors", test_errors},
+	{"reuse", test_reuse},
 };
 static const char		*g_title = "BUFFER_SIZE=%d";
 
