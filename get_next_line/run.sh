@@ -408,9 +408,9 @@ if [ "$RUN_BONUS" -eq 1 ]; then
 			ok "$f"
 		done
 		if grep -qE "$PROTOTYPE" "$PROJECT_DIR/$BONUS_HEADER"; then
-			ok "prototype in $BONUS_HEADER"
+			ok "prototype in bonus header"
 		else
-			ko "prototype in $BONUS_HEADER" "char *get_next_line(int fd); not found"
+			ko "prototype in bonus header" "char *get_next_line(int fd); not found"
 		fi
 		if compile_objs "$BUILD_DIR/check_bonus" "$TRACE_DIR/compile_bonus.txt" \
 			"${BONUS_SRC[@]}" -- -D BUFFER_SIZE=42; then
