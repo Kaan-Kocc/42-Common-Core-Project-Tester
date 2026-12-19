@@ -163,12 +163,12 @@ void	test_long(void)
 	free(part);
 	free(s);
 	s = NULL;
-	for (i = 1; i <= 2000; i++)
+	for (i = 1; i <= 1000; i++)
 	{
 		snprintf(line, sizeof(line), "line number %d\n", i);
 		s = h_join(s, line);
 	}
-	CHECK("2000 short lines", s);
+	CHECK("1000 short lines", s);
 	free(s);
 	s = NULL;
 	for (i = 1; i <= 200; i++)

@@ -54,12 +54,13 @@ void	test_stdin(void)
 	STDIN_PIPE("empty input", "");
 	STDIN_PIPE("only newlines", "\n\n\n");
 	s = NULL;
-	for (i = 1; i <= 3000; i++)
+	for (i = 1; i <= 1500; i++)
 	{
-		snprintf(line, sizeof(line), "stdin line number %d\n", i);
+		snprintf(line, sizeof(line), "stdin line number %4d, more than a pipe holds\n",
+			i);
 		s = h_join(s, line);
 	}
-	STDIN_PIPE("more than a pipe can hold (90 KB)", s);
+	STDIN_PIPE("more than a pipe can hold (70 KB)", s);
 	free(s);
 	STDIN_FILE("file redirected to stdin", "from a file\nsecond line\n");
 }
